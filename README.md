@@ -1,6 +1,6 @@
 # PlacementPilot
 
-PlacementPilot helps students from any college prepare for software engineering, UI/UX design, or data analysis roles. The current foundation includes a responsive landing page, student signup and login, a private career profile, résumé upload or manual experience entry, an authenticated dashboard, and a seven-day task plan students can complete.
+PlacementPilot helps students from any college prepare for software engineering, UI/UX design, or data analysis roles. It includes a responsive landing page, student signup and login, a private career profile, résumé upload or manual experience entry, an authenticated dashboard, a seven-day task plan, live Bengaluru job discovery, and private application tracking.
 
 ## Local setup
 
@@ -19,11 +19,13 @@ To connect this repository to an existing hosted Supabase project, run `pnpm exe
 
 ## Student flow
 
-A student signs up, enters their college, degree, career goal, target role, and weekly availability, then uploads a PDF or DOCX résumé or enters experience manually. Résumé files are stored in a private bucket with a 5 MB limit. Uploaded files are **not automatically parsed yet**; students enter the details to use and confirm them. They can then create a seven-day plan from curated tasks for their chosen track and mark tasks done. Bangalore jobs and application tracking are planned next.
+A student signs up, enters their college, degree, career goal, target role, and weekly availability, then uploads a PDF or DOCX résumé or enters experience manually. Résumé files are stored in a private bucket with a 5 MB limit. Uploaded files are **not automatically parsed yet**; students enter the details to use and confirm them. They can then create a seven-day plan from curated tasks for their chosen track and mark tasks done.
+
+The Jobs page shows current Bengaluru internships and early-career roles from the public [Job Opportunities API](https://jobopportunitiesapi.org/docs/endpoints/public), filtered to the student's track. It links to the original employer listing. The free keyless feed exposes at most 50 results per search and has no pagination, so it is a useful initial discovery source rather than an exhaustive search. If it is unavailable or has no matching jobs, students can still add applications manually. Saving a feed job places it on the private Applications board. Students can move applications through Saved, Applied, Assessment, Interview, Offer, and Rejected, store a deadline and notes, or remove an entry. Automatic reminders are not built yet.
 
 ## Checks
 
-Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm build`. Both migrations were applied to the linked hosted project and verified there. Local database tests require a running Supabase stack; this workspace does not have Docker.
+Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm build`. All three migrations were applied to the linked hosted project. Local database tests require a running Supabase stack; this workspace does not have Docker.
 
 ## Security model
 
