@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { EmailConfirmation } from "@/components/auth/email-confirmation";
 
 export default function Home() {
   return (
     <main className="site-shell">
+      <EmailConfirmation />
       <header className="site-header">
         <Link className="brand" href="/" aria-label="PlacementPilot home"><span className="brand-mark">P</span>PlacementPilot</Link>
         <nav aria-label="Main navigation" className="header-actions"><Link href="/login">Log in</Link><Link className="button button-small" href="/signup">Get started</Link></nav>

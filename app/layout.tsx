@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "PlacementPilot — Your placement preparation, organized",
-  description: "Build a practical roadmap, find Bangalore opportunities, and track every application in one place.",
+  description: "Build a practical weekly roadmap for your career goal and track each step.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

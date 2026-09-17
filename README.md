@@ -11,7 +11,7 @@ PlacementPilot helps students from any college prepare for software engineering,
 5. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key. `SUPABASE_SECRET_KEY` is reserved for server-only jobs and is not needed for the current student flow.
 6. Set `NEXT_PUBLIC_SITE_URL` to the app origin, then run `pnpm dev` and open `http://localhost:3000`.
 
-For Google login, enable Google in Supabase Auth and allow `${NEXT_PUBLIC_SITE_URL}/auth/callback` as a redirect URL. Email signup works with the project's email confirmation settings.
+Email confirmation redirects to `NEXT_PUBLIC_SITE_URL`, where the browser stores the confirmed session and continues to onboarding. Set the hosted project's Auth Site URL to your deployed app origin before launch. Google login is hidden by default because it is disabled on the connected project. To enable it later, configure Google in Supabase Auth, allow `${NEXT_PUBLIC_SITE_URL}/auth/callback` as a redirect URL, and set `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=true`.
 
 To connect this repository to an existing hosted Supabase project, run `pnpm exec supabase login` in your own terminal, then `pnpm exec supabase projects list` to verify login. The CLI is pinned to version 2.117.0 in this project. The login token stays in your local Supabase CLI settings; do not put it in `.env.local` or commit it.
 
@@ -21,7 +21,7 @@ A student signs up, enters their college, degree, career goal, target role, and 
 
 ## Checks
 
-Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm build`. Database policy tests require a running local Supabase stack; this workspace does not have Docker, so the migration has not yet been exercised against a database here.
+Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm build`. Both migrations were applied to the linked hosted project and verified there. Local database tests require a running Supabase stack; this workspace does not have Docker.
 
 ## Security model
 

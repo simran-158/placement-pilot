@@ -23,7 +23,8 @@ export async function signUp(_previous: AuthFormState, formData: FormData): Prom
     email: formData.get("email"),
     password: formData.get("password"),
   }, async (credentials) => {
-    const response = await supabase.auth.signUp({ email: credentials.email, password: credentials.password });
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+    const response = await supabase.auth.signUp({ email: credentials.email, password: credentials.password, options: { emailRedirectTo: siteUrl } });
     hasSession = Boolean(response.data.session);
     return { error: response.error };
   });

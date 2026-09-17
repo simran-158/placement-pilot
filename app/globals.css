@@ -80,6 +80,7 @@ a:focus-visible,button:focus-visible { outline:3px solid #168a68; outline-offset
 .form-error,.form-success { border-radius:8px; padding:13px 15px; margin:0 0 20px; font-size:14px; line-height:1.4; }
 .form-error { background:#fff0ea; color:#8f2c15; }
 .form-success { background:#e6f5e9; color:#164a31; }
+.confirmation-error { position:fixed; z-index:20; top:15px; left:50%; transform:translateX(-50%); width:min(90vw,600px); margin:0; padding:16px 20px; border-radius:9px; background:#fff0ea; color:#8f2c15; box-shadow:0 10px 30px #18252822; font-size:14px; text-align:center; }
 .auth-aside { background:#164e40; color:#fff; padding:60px clamp(36px,6vw,95px); display:flex; align-items:flex-end; }
 .auth-aside p { color:#bce3ca; font-size:14px; font-weight:700; margin:0 0 20px; }
 .auth-aside h2 { font-size:clamp(38px,4vw,62px); letter-spacing:-.04em; line-height:1.07; margin:0 0 20px; }
