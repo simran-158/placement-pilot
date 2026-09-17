@@ -26,6 +26,7 @@ export async function signUp(_previous: AuthFormState, formData: FormData): Prom
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
     const response = await supabase.auth.signUp({ email: credentials.email, password: credentials.password, options: { emailRedirectTo: siteUrl } });
     hasSession = Boolean(response.data.session);
+    if (response.error) console.warn("Supabase signup rejected", { code: response.error.code, status: response.error.status });
     return { error: response.error };
   });
   if (!result.ok) return { message: result.message };

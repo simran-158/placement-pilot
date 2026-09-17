@@ -18,4 +18,10 @@ describe("password authentication", () => {
     const result = await authenticateWithPassword("signup", { email: "student@example.com", password: "strongpass123" }, async () => ({ error: null }));
     expect(result).toEqual({ ok: true });
   });
+
+  it("explains when the project cannot email the signup address", async () => {
+    const error = Object.assign(new Error("provider details"), { code: "email_address_not_authorized" });
+    const result = await authenticateWithPassword("signup", { email: "student@example.com", password: "strongpass123" }, async () => ({ error }));
+    expect(result).toEqual({ ok: false, message: "Email signup is limited to this project's team addresses until email delivery is configured." });
+  });
 });

@@ -13,6 +13,8 @@ PlacementPilot helps students from any college prepare for software engineering,
 
 Email confirmation redirects to `NEXT_PUBLIC_SITE_URL`, where the browser stores the confirmed session and continues to onboarding. Set the hosted project's Auth Site URL to your deployed app origin before launch. Google login is hidden by default because it is disabled on the connected project. To enable it later, configure Google in Supabase Auth, allow `${NEXT_PUBLIC_SITE_URL}/auth/callback` as a redirect URL, and set `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=true`.
 
+The connected hosted project currently uses Supabase's default email sender. It only sends confirmation emails to addresses on the project's Supabase team. Email confirmation is temporarily disabled on that project so signup can be tested with any address. Configure a custom SMTP provider and re-enable email confirmation in Supabase Auth before opening signup to students from any college.
+
 To connect this repository to an existing hosted Supabase project, run `pnpm exec supabase login` in your own terminal, then `pnpm exec supabase projects list` to verify login. The CLI is pinned to version 2.117.0 in this project. The login token stays in your local Supabase CLI settings; do not put it in `.env.local` or commit it.
 
 ## Student flow
