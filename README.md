@@ -6,12 +6,14 @@ PlacementPilot helps students from any college prepare for software engineering,
 
 1. Install Node.js 20.9+ and pnpm.
 2. Run `pnpm install`.
-3. Create a Supabase project or start local Supabase with Docker and the Supabase CLI: `pnpm dlx supabase start`.
-4. Apply the files in `supabase/migrations` in filename order. For local Supabase, use `pnpm dlx supabase db reset`.
+3. Create a Supabase project or start local Supabase with Docker and the project CLI: `pnpm exec supabase start`.
+4. Apply the files in `supabase/migrations` in filename order. For local Supabase, use `pnpm exec supabase db reset`.
 5. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key. `SUPABASE_SECRET_KEY` is reserved for server-only jobs and is not needed for the current student flow.
 6. Set `NEXT_PUBLIC_SITE_URL` to the app origin, then run `pnpm dev` and open `http://localhost:3000`.
 
 For Google login, enable Google in Supabase Auth and allow `${NEXT_PUBLIC_SITE_URL}/auth/callback` as a redirect URL. Email signup works with the project's email confirmation settings.
+
+To connect this repository to an existing hosted Supabase project, run `pnpm exec supabase login` in your own terminal, then `pnpm exec supabase projects list` to verify login. The CLI is pinned to version 2.117.0 in this project. The login token stays in your local Supabase CLI settings; do not put it in `.env.local` or commit it.
 
 ## Student flow
 
